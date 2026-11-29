@@ -37,7 +37,7 @@
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 \newcommand{\cvsection}[1]{%
-  \vspace{4.8pt}%
+  \vspace{4.0pt}%
   {\sffamily\bfseries\fontsize{10.9}{12.7}\selectfont
     \color{navy}\MakeUppercase{#1}}\par
   \vspace{1.5pt}%
@@ -57,13 +57,13 @@
 }
 
 \newcommand{\publication}[3]{%
-  {\fontsize{9.25}{11.55}\selectfont\textbf{#1}\par}%
+  {\fontsize{9.25}{11.55}\selectfont\raggedright\textbf{#1}\par}%
   {\fontsize{9.25}{11.55}\selectfont
   \begin{tabularx}{\linewidth}
     {@{}Y>{\raggedleft\arraybackslash}p{1.12in}@{}}
     #2 & #3 \\
   \end{tabularx}}%
-  \vspace{1.3pt}%
+  \vspace{0.5pt}%
 }
 
 \newenvironment{cvitems}{%
@@ -77,8 +77,8 @@
     parsep=0pt,
     itemsep=2.0pt
   ]
-  \fontsize{9.65}{12.15}\selectfont
-}{\end{itemize}\vspace{2.7pt}}
+  \fontsize{9.65}{11.95}\selectfont\raggedright
+}{\end{itemize}\vspace{2.0pt}}
 
 \begin{document}
 \color{text}
@@ -149,14 +149,14 @@
 \cvsection{Publications}
 
 \publication
-  {PilotBench: A Benchmark for General Aviation Agents.}
-  {\textit{IJCNN 2026}, \textbf{accepted}. Co-first author.}
-  {\href{https://arxiv.org/abs/2604.08987}{arXiv:2604.08987}}
+  {PilotBench: A Benchmark for General Aviation Agents with Safety Constraints.}
+  {\textit{IJCNN 2026}. Co-first author.}
+  {\href{https://doi.org/10.1109/IJCNN69854.2026.11729689}{IEEE Xplore}}
 
 \publication
-  {FLY-EVAL++: An Evidence-Driven Evaluation Protocol for Flight Prediction with Large Language Models.}
-  {\textit{COLM 2026}, \textbf{accepted}.}
-  {\href{https://arxiv.org/abs/2609.04021}{arXiv:2609.04021}}
+  {FLY-EVAL++: Evidence-Based Evaluation for Safety-Constrained Modeling in Embodied Systems.}
+  {\textit{COLM 2026}.}
+  {\href{https://proceedings.colm.cc/paper_files/paper/2026/hash/3b3a83a5d86e1d424daefed43d998079-Abstract-Conference.html}{COLM}}
 
 \publication
   {Beyond Answer Voting: Fine-Grained Correction of LLM Reasoning through Graph Alignment across Sampled Traces.}
@@ -186,18 +186,18 @@
 }
 
 \begin{cvitems}
-  \item Proposed DDRG, which aligns source-grounded claim graphs across
-  sampled reasoning traces and triggers one focused repair only when an
-  answer-blind verifier refutes the majority answer's supporting path.
+  \item Developed graph-guided verification of disagreements across sampled
+  reasoning traces; permits one repair only when answer-blind evidence
+  refutes the majority answer's supporting path, otherwise retaining the vote.
 
-  \item Improved macro-average accuracy over direct answering by 8.65 and
-  15.83 points for Qwen2.5-7B and Llama3.1-8B across five benchmarks,
-  exceeding CoT, GoT, GoV, and self-consistency.
+  \item Across five benchmarks, improved macro accuracy by \textbf{8.65/15.83
+  points} over direct answering and \textbf{0.65/0.41 points} over same-bank
+  self-consistency for Qwen2.5-7B / Llama 3.1 8B, respectively.
 \end{cvitems}
 
 \entrytitle
   {CETI: Before the Agent Acts}
-  {Apr. 2026 -- Present}
+  {Apr. 2026 -- Oct. 2026}
 
 \entryrole{
   First Author
@@ -206,14 +206,13 @@
 }
 
 \begin{cvitems}
-  \item Proposed CETI, a repository-grounded pre-coding review
-  workflow that represents task constraints as editable \textbf{Records}
-  linked to pinned source passages, allowing developers to revise an
-  agent's task interpretation before code generation.
+  \item Developed a pre-coding review workflow with editable, repository-linked
+  task \textbf{Records}, allowing developers to correct an agent's
+  interpretation before implementation.
 
-  \item Evaluated with 24 participants across 72 repository-task cases
-  (+17.2-point adjusted understanding contrast vs. FreeChat-2) and traced
-  request families through 504 coding attempts on 10 tasks and 3 models.
+  \item Studied \textbf{24 participants} over 72 cases; Records-2 vs. FreeChat-2:
+  +17.2-point adjusted understanding contrast (95\% CI [--6.0, 40.5]).
+  Audited \textbf{504 coding attempts} across 10 tasks and 3 models.
 \end{cvitems}
 
 \entrytitle
@@ -227,12 +226,12 @@
 }
 
 \begin{cvitems}
-  \item Developed a conflict-aware memory-governance framework for
-  long-horizon LLM agents, combining revision graphs, No-Silent-Overwrite
-  updates, risk-gated conditioning, and governed forgetting.
+  \item Developed an auditable memory-governance layer combining append-only
+  revisions, active memory, consistency checks, and controlled forgetting
+  to prevent silent overwrites.
 
-  \item Observed a 13.3-point GPT-4o gain in cross-turn decision
-  consistency over flat memory in controlled diagnostics.
+  \item GPT-4o consistency: \textbf{76.7\% to 90.0\%} vs. flat memory
+  (three-seed controlled diagnostics; model-dependent gains).
 \end{cvitems}
 
 \entrytitle
@@ -240,17 +239,18 @@
   {Dec. 2025 -- Mar. 2026}
 
 \entryrole{
-  Core Contributor
+  Co-first Author
   \textbar{}
   School of Data Science, Fudan University
 }
 
 \begin{cvitems}
-  \item Co-developed PilotBench (708 real trajectories, 34-channel
-  telemetry, nine flight phases); evaluated 41 models.
+  \item Co-developed PilotBench from \textbf{708 trajectories}, 34-channel
+  telemetry, and nine flight phases; evaluated 41 LLMs.
 
-  \item Found a precision--controllability split: forecasters reached
-  MAE 7.01; LLMs, 86--89\% instruction following at 11--14 MAE.
+  \item Analyzed a precision--controllability trade-off: a forecaster achieved
+  MAE 7.01, while tested LLM configurations achieved 86--89\% instruction
+  following at MAE 11--14.
 \end{cvitems}
 
 \entrytitle
@@ -264,47 +264,42 @@
 }
 
 \begin{cvitems}
-  \item Contributed to a benchmark of clinical reasoning and brain-imaging
-  interpretation (2,379 questions, six imaging tasks); evaluated 20 LLMs
-  and 16 VLMs and helped develop the SCR, EA, DDI, and JTI metrics.
+  \item Evaluated \textbf{20 LLMs on 2,379 clinical questions} and contributed
+  to VLM evaluation across six brain-MRI tasks; helped develop metrics
+  for effective accuracy, difficulty sensitivity, and cross-component reliability.
 \end{cvitems}
 
 \cvsection{Industry Experience}
 
 \entrytitle
-  {LFUSE: Learned Evidence Fusion for Procurement Search}
+  {H World Group --- LFUSE / ProcuraClaw}
   {Nov. 2025 -- Apr. 2026}
 
 \entryrole{
-  First Author
+  Research Intern
   \textbar{}
-  H World Group
+  First Author
 }
 
 \begin{cvitems}
-  \item Developed LFUSE for ProcuraClaw, a learned evidence-fusion
-  ranker that reranks BM25 and dense candidates using rank, character,
-  pinyin, and query-agreement features, with noise-aware training for
-  corrupted and ASR queries.
+  \item Developed learned fusion over BM25 and dense candidates using character,
+  pinyin, and query-agreement evidence, with noise-aware training for
+  typed and speech-recognized product requests.
 
-  \item Improved MRR@10 over tuned convex fusion by 7.8\% on average
-  across three human-judged Chinese Multi-CPR domains while reducing
-  fusion-stage latency by 80--100$\times$ versus LLM-based adaptive
-  fusion; transferred to a 1,854-SKU hotel catalog.
+  \item Improved MRR@10 by \textbf{7.8\% relative} over tuned convex fusion
+  across three Chinese Multi-CPR domains, with \textbf{80--100$\times$ lower
+  fusion-stage latency} than LLM-adaptive fusion; tested transfer to a hotel catalog.
 \end{cvitems}
 
 \cvsection{Research and Technical Skills}
 
 {\fontsize{9.25}{11.55}\selectfont
-  \textbf{AI and Programming:}
-  LLM agents and memory, multimodal learning, AI for software
-  engineering and HCI, RAG and information retrieval, benchmark and
-  evaluation design; Python, PyTorch, Hugging Face, Spring Boot, SQL,
-  Java/Java EE, C/C++, Unity.\par
+  \textbf{Programming and ML:}
+  Python, PyTorch, Hugging Face; Java, Spring Boot, SQL, C/C++, Unity.\par
 
-  \textbf{Research Methods and Tools:}
-  Controlled experiments, human studies, ablation and error
-  analysis; Git, Linux, Docker, \LaTeX.\par
+  \textbf{Research Methods:}
+  LLM-agent evaluation, multimodal learning, retrieval,
+  human studies, ablation and error analysis; Git, Linux, Docker, \LaTeX.\par
 
   \textbf{Languages and Tests:}
   Chinese (native); English (TOEFL\,iBT 90/120); Japanese

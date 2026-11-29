@@ -2,7 +2,8 @@
 
 This repository contains the maintainable LaTeX source and current PDF for Haotian Liu's one-page academic CV.
 
-- [Current PDF](./CV_Haotian_Liu.pdf)
+- [Current CV PDF](./CV_Haotian_Liu.pdf)
+- [Selected publications PDF](./selected-publications.pdf) and its LaTeX source, `selected-publications.tex`
 - `resume.tex`: document entry point and font setup
 - `cv-shared.tex`: CV content, hyperlinks, and layout rules
 - `Haotian.jpg`: portrait source
